@@ -75,7 +75,7 @@ pub struct FSheet {
 }
 /// Root of the Excel workbook data model.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct FWorkbook {
+pub struct FExcel {
     /// Package-level parts that are not modeled explicitly.
     pub package: FPackage,
     /// Workbook-level properties.
@@ -97,10 +97,10 @@ pub struct FWorkbook {
     /// Whether the workbook has been modified since it was loaded.
     pub dirty: bool,
 }
-impl FWorkbook {
+impl FExcel {
     /// Creates an empty in-memory Excel workbook.
     pub fn new_empty() -> Self {
-        let mut wb = FWorkbook::default();
+        let mut wb = FExcel::default();
         wb.package.main_part = "xl/workbook.xml".to_string();
         wb.properties = FWorkbookProperties::default();
         wb.view = FWorkbookView::default();

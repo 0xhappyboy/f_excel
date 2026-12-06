@@ -1,4 +1,4 @@
-use crate::core::docs::{FCell, FRow, FSheet, FWorkbook};
+use crate::core::docs::{FCell, FRow, FSheet, FExcel};
 use crate::core::sheet::{FCellAlignment, FCellStyle, FCellValue};
 use crate::encode_xml_text;
 use std::io::Write;
@@ -14,7 +14,7 @@ const ROOT_RELS_XML: &str = concat!(
     "</Relationships>"
 );
 /// Serializes a complete Excel workbook to bytes.
-pub(crate) fn serialize_workbook(wb: &FWorkbook) -> crate::FExcelResult<Vec<u8>> {
+pub(crate) fn serialize_workbook(wb: &FExcel) -> crate::FExcelResult<Vec<u8>> {
     let cursor = std::io::Cursor::new(Vec::new());
     let mut writer = ZipWriter::new(cursor);
     let options: FileOptions<'_, '_, ()> = FileOptions::default()
@@ -84,7 +84,7 @@ pub(crate) fn serialize_workbook(wb: &FWorkbook) -> crate::FExcelResult<Vec<u8>>
 }
 /// Serializes the package content types part.
 fn serialize_content_types(
-    wb: &FWorkbook,
+    wb: &FExcel,
     has_styles: bool,
     has_shared_strings: bool,
     has_theme: bool,
@@ -119,7 +119,7 @@ fn serialize_content_types(
     out
 }
 /// Serializes workbook.xml.
-fn serialize_workbook_xml(wb: &FWorkbook) -> String {
+fn serialize_workbook_xml(wb: &FExcel) -> String {
     let mut out = String::new();
     out.push_str(XML_DECL);
     out.push_str("<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">");
@@ -195,7 +195,7 @@ fn serialize_workbook_xml(wb: &FWorkbook) -> String {
     out
 }
 /// Serializes workbook relationships.
-fn serialize_workbook_rels(wb: &FWorkbook) -> String {
+fn serialize_workbook_rels(wb: &FExcel) -> String {
     let mut out = String::new();
     out.push_str(XML_DECL);
     out.push_str(
@@ -582,7 +582,7 @@ fn serialize_cell(cell: &FCell) -> String {
     out
 }
 /// Serializes shared strings.
-fn serialize_shared_strings(wb: &FWorkbook) -> String {
+fn serialize_shared_strings(wb: &FExcel) -> String {
     let mut strings: Vec<String> = Vec::new();
     for sheet in &wb.sheets {
         for row in &sheet.rows {

@@ -1,4 +1,4 @@
-use crate::core::docs::{FCell, FRow, FSheet, FWorkbook};
+use crate::core::docs::{FCell, FRow, FSheet, FExcel};
 use crate::core::sheet::{
     FCellAlignment, FCellBorder, FCellBorders, FCellFill, FCellFont, FCellFormat, FCellStyle,
     FCellValue,
@@ -11,10 +11,10 @@ use crate::{
 use std::io::{Cursor, Read};
 use zip::read::ZipArchive;
 /// Parses a complete Excel workbook from raw bytes.
-pub(crate) fn parse_workbook(data: &[u8]) -> crate::FExcelResult<FWorkbook> {
+pub(crate) fn parse_workbook(data: &[u8]) -> crate::FExcelResult<FExcel> {
     let cursor = Cursor::new(data);
     let mut archive = ZipArchive::new(cursor)?;
-    let mut wb = FWorkbook::new_empty();
+    let mut wb = FExcel::new_empty();
     let mut parts: Vec<FPackagePart> = Vec::new();
     let mut sheet_paths: Vec<(String, String, String)> = Vec::new();
     let mut shared_strings: Vec<String> = Vec::new();

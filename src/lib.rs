@@ -4,7 +4,7 @@ mod error;
 mod io;
 mod pkg;
 mod xml;
-pub use core::docs::{FCell, FRow, FSheet, FWorkbook};
+pub use core::docs::{FCell, FRow, FSheet, FExcel};
 pub use core::sheet::{
     FCellAlignment, FCellBorder, FCellBorders, FCellFill, FCellFont, FCellFormat, FCellStyle,
     FCellValue,
