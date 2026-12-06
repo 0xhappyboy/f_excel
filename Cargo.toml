@@ -10,4 +10,5 @@ readme = "README.md"
 repository = "https://github.com/0xhappyboy/f_excel"
 
 [dependencies]
+serde = { version = "1.0", features = ["derive"] }
 zip = "9.7.3"

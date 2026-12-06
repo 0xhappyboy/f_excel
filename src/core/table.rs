@@ -1,5 +1,6 @@
 //! Table.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTable {
     /// Table name.
     pub name: String,
@@ -15,7 +16,7 @@ pub struct FTable {
     pub raw_xml: Option<String>,
 }
 /// Table column definition.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FTableColumn {
     /// Column name.
     pub name: String,

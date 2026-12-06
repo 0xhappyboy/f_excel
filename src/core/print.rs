@@ -1,5 +1,6 @@
 /// Print settings.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FPrintSettings {
     /// Paper size.
     pub paper_size: Option<u32>,

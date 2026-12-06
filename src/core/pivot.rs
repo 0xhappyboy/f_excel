@@ -1,5 +1,6 @@
 //! Pivot table.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FPivotTable {
     /// Pivot table name.
     pub name: String,
@@ -11,7 +12,7 @@ pub struct FPivotTable {
     pub raw_xml: Option<String>,
 }
 /// Pivot field definition.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FPivotField {
     /// Field name.
     pub name: String,

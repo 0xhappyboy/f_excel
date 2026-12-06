@@ -1,4 +1,5 @@
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FWorkbookProtection {
     /// Workbook password hash.
     pub workbook_password: Option<String>,
@@ -12,7 +13,7 @@ pub struct FWorkbookProtection {
     pub raw_xml: Option<String>,
 }
 /// Sheet protection.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FSheetProtection {
     /// Sheet password hash.
     pub password: Option<String>,

@@ -1,5 +1,6 @@
 //! Comment-related.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FComment {
     /// Comment reference.
     pub reference: String,

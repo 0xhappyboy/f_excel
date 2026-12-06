@@ -1,5 +1,6 @@
 //! Hyperlink related.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FHyperlink {
     /// Hyperlink reference.
     pub reference: String,

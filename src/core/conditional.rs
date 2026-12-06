@@ -1,5 +1,6 @@
 //! Conditional formatting.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FConditionalFormat {
     /// Format range.
     pub range: String,

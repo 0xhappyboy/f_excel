@@ -1,5 +1,6 @@
 //! Freeze pane.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FFreezePane {
     /// Top-left visible cell.
     pub top_left_cell: Option<String>,

@@ -1,5 +1,6 @@
 //! Auto filter.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FAutoFilter {
     /// Filter range.
     pub range: String,
@@ -9,7 +10,7 @@ pub struct FAutoFilter {
     pub raw_xml: Option<String>,
 }
 /// Auto filter column.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FAutoFilterColumn {
     /// Column index.
     pub col_id: u32,

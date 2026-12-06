@@ -1,7 +1,8 @@
 //! Style.
 use super::sheet::{FCellAlignment, FCellBorder, FCellBorders, FCellFill, FCellFont, FCellFormat};
+use serde::{Deserialize, Serialize};
 /// A complete style definition.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FStyle {
     /// Style name.
     pub name: Option<String>,
@@ -21,7 +22,7 @@ pub struct FStyle {
     pub raw_xml: Option<String>,
 }
 /// Style protection flags.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FStyleProtection {
     /// Locked flag.
     pub locked: Option<bool>,

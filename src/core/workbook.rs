@@ -1,5 +1,6 @@
 //! Workbook-level.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FWorkbookProperties {
     /// Workbook code name.
     pub code_name: Option<String>,
@@ -9,7 +10,7 @@ pub struct FWorkbookProperties {
     pub raw_xml: Option<String>,
 }
 /// Workbook view settings.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FWorkbookView {
     /// Active tab index.
     pub active_tab: Option<u32>,
@@ -23,7 +24,7 @@ pub struct FWorkbookView {
     pub raw_xml: Option<String>,
 }
 /// Defined name entry.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FDefinedName {
     /// Defined name.
     pub name: String,

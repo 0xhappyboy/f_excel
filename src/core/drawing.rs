@@ -1,5 +1,6 @@
 //! Drawing related.
-#[derive(Debug, Clone, Default)]
+use serde::{Deserialize, Serialize};
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FDrawing {
     /// Drawing name.
     pub name: String,

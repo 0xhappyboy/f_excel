@@ -2,8 +2,9 @@
 use super::sheet::{FCellStyle, FCellValue};
 use super::workbook::{FDefinedName, FWorkbookProperties, FWorkbookView};
 use crate::FPackage;
+use serde::{Deserialize, Serialize};
 /// Worksheet cell content.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FCell {
     /// Raw cell reference, e.g. `"A1"`.
     pub reference: String,
@@ -17,7 +18,7 @@ pub struct FCell {
     pub raw_xml: Option<String>,
 }
 /// Row of cells in a worksheet.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FRow {
     /// Row number, 1-based.
     pub index: u32,
@@ -31,7 +32,7 @@ pub struct FRow {
     pub raw_xml: Option<String>,
 }
 /// Worksheet data.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FSheet {
     /// Sheet name.
     pub name: String,
@@ -73,7 +74,7 @@ pub struct FSheet {
     pub raw_xml: Option<String>,
 }
 /// Root of the Excel workbook data model.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct FWorkbook {
     /// Package-level parts that are not modeled explicitly.
     pub package: FPackage,
