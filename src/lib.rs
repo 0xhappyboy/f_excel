@@ -4,7 +4,9 @@ mod error;
 mod io;
 mod pkg;
 mod xml;
-pub use core::docs::{FCell, FRow, FSheet, FExcel};
+pub use core::autofilter::FAutoFilter;
+pub use core::docs::{FCell, FExcel, FRow, FSheet};
+pub use core::freeze::FFreezePane;
 pub use core::sheet::{
     FCellAlignment, FCellBorder, FCellBorders, FCellFill, FCellFont, FCellFormat, FCellStyle,
     FCellValue,
